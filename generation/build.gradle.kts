@@ -15,8 +15,11 @@ dependencies {
   api(libs.ktor.client)
   api(projects.typed)
   api(libs.kotlinpoet)
+  api(libs.arrow.core)
+  api(libs.json)
   testImplementation(libs.test)
   testImplementation(libs.test.compile)
+  testImplementation(libs.coroutines.test)
 }
 
 tasks.withType<DokkaTaskPartial>().configureEach {

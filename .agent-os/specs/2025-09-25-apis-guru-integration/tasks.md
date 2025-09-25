@@ -2,13 +2,13 @@
 
 ## Tasks
 
-- [ ] 1. APIs-guru Repository Integration
-  - [ ] 1.1 Write tests for APIs-guru repository discovery and specification indexing
-  - [ ] 1.2 Implement repository cloning or fetching mechanism using Ktor Client
-  - [ ] 1.3 Create specification discovery function to find all .yaml and .json files
-  - [ ] 1.4 Implement specification metadata extraction (file size, complexity indicators)
-  - [ ] 1.5 Add caching mechanism for repository data to avoid repeated fetching
-  - [ ] 1.6 Verify all tests pass for repository integration
+- [x] 1. APIs-guru Repository Integration
+  - [x] 1.1 Write tests for APIs-guru repository discovery and specification indexing
+  - [x] 1.2 Implement repository cloning or fetching mechanism using Ktor Client
+  - [x] 1.3 Create specification discovery function to find all .yaml and .json files
+  - [x] 1.4 Implement specification metadata extraction (file size, complexity indicators)
+  - [x] 1.5 Add caching mechanism for repository data to avoid repeated fetching
+  - [x] 1.6 Verify all tests pass for repository integration
 
 - [ ] 2. Dynamic Test Generation Framework
   - [ ] 2.1 Write tests for JUnit 5 dynamic test factory functionality

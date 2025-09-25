@@ -11,6 +11,7 @@ ktor="3.3.0"
 kotlinpoet="2.2.0"
 agp = "8.13.0"
 test-compile = "0.9.0"
+arrow = "2.2.0-beta.3"
 
 [libraries]
 gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
@@ -24,6 +25,9 @@ kotlinpoet = { module = "com.squareup:kotlinpoet", version.ref="kotlinpoet" }
 android-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 test-compile = { module = "dev.zacsweers.kctfork:core", version.ref = "test-compile"}
 kaml = { group = "com.charleskorn.kaml", name = "kaml", version = "0.96.0" }
+arrow-core = { module = "io.arrow-kt:arrow-core", version.ref = "arrow" }
+arrow-coroutines = { module = "io.arrow-kt:arrow-coroutines", version.ref = "arrow" }
+coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version = "1.10.1" }
 
 [plugins]
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
