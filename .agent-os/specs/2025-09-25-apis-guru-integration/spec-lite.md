@@ -1,3 +1,0 @@
-# Spec Summary (Lite)
-
-Implement comprehensive integration testing for the generation module by creating dynamic tests for all OpenAPI specifications in the APIs-guru directory to validate code generation capabilities against thousands of real-world API specifications. The system will automatically discover all YAML and JSON specifications, execute generation tests in parallel, and provide detailed reporting on success rates, failures, and performance metrics.
