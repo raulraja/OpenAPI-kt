@@ -15,8 +15,14 @@ dependencies {
   api(libs.ktor.client)
   api(projects.typed)
   api(libs.kotlinpoet)
+  api(libs.arrow.core)
+  api(libs.json)
   testImplementation(libs.test)
   testImplementation(libs.test.compile)
+  testImplementation(libs.coroutines.test)
+  testImplementation(libs.ktor.client.cio)
+  testImplementation(libs.ktor.client.content.negotiation)
+  testImplementation(libs.ktor.serialization.json)
 }
 
 tasks.withType<DokkaTaskPartial>().configureEach {
@@ -33,4 +39,10 @@ tasks.withType<DokkaTaskPartial>().configureEach {
       }
     }
   }
+}
+
+tasks.withType<Test> {
+  systemProperty("openapi.test.skip.specs", project.findProperty("openapi.test.skip.specs") ?: "")
+  systemProperty("openapi.test.max.specs", project.findProperty("openapi.test.max.specs") ?: "50")
+  systemProperty("openapi.test.target.failures", project.findProperty("openapi.test.target.failures") ?: "10")
 }
