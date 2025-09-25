@@ -2,7 +2,7 @@
 
 ## Pitch
 
-OpenAPI-kt is a comprehensive Kotlin toolset that helps developers generate type-safe, functional client code from OpenAPI specifications by providing multiplatform parsing, validation, and code generation capabilities with pure functional programming principles.
+OpenAPI-kt is a comprehensive Kotlin toolset that helps developers generate type-safe, functional client code from OpenAPI specifications by providing multiplatform parsing, validation, and code generation capabilities with Arrow-kt 2.2.0-beta.3 context parameters and pure functional programming principles.
 
 ## Users
 
@@ -11,7 +11,8 @@ OpenAPI-kt is a comprehensive Kotlin toolset that helps developers generate type
 - **Android Developers**: Need reliable, type-safe API clients for mobile applications
 - **Multiplatform Teams**: Require consistent API integration across JVM, JavaScript, and native platforms
 - **Enterprise Developers**: Need validated, maintainable code generation for large-scale systems
-- **Functional Programming Teams**: Seek immutable, composable API tooling that follows FP principles
+- **Functional Programming Teams**: Seek immutable, composable API tooling with Arrow-kt context parameters for dependency injection
+- **Arrow-kt Developers**: Need API tooling that leverages contextual raise patterns and typed error handling
 
 ### User Personas
 
@@ -27,25 +28,31 @@ OpenAPI-kt is a comprehensive Kotlin toolset that helps developers generate type
 - **Pain Points:** Inconsistent API tooling, manual maintenance overhead, limited multiplatform support
 - **Goals:** Standardized API generation, automated validation, functional programming patterns
 
+**Arrow-kt Functional Developer** (28-42 years old)
+- **Role:** Functional Programming Specialist
+- **Context:** Building applications with Arrow-kt ecosystem and typed functional programming
+- **Pain Points:** Imperative API clients, lack of context parameter support, manual error handling
+- **Goals:** Context parameter integration, typed error handling with Raise, pure functional API clients
+
 ## The Problem
 
 ### Unreliable OpenAPI Code Generation
 
 Existing OpenAPI tools produce inconsistent, imperative code that breaks with spec changes and lacks proper type safety. This leads to runtime errors and maintenance overhead.
 
-**Our Solution:** Pure functional code generation with immutable data structures and comprehensive type safety.
+**Our Solution:** Pure functional code generation with Arrow-kt context parameters, immutable data structures, and contextual Raise error handling.
 
 ### Poor Kotlin Ecosystem Integration
 
 Most OpenAPI tools are Java-centric and don't leverage Kotlin's modern language features like coroutines, sealed classes, and multiplatform capabilities.
 
-**Our Solution:** Native Kotlin implementation using KotlinX Serialization, Ktor, and multiplatform architecture.
+**Our Solution:** Native Kotlin implementation using Arrow-kt context parameters, KotlinX Serialization, Ktor, and multiplatform architecture.
 
 ### Limited Functional Programming Support
 
 Traditional code generators produce mutable, imperative code that doesn't align with functional programming principles and best practices.
 
-**Our Solution:** Enforce pure functional patterns with no loops, mutable variables, and functions under 10 lines.
+**Our Solution:** Enforce pure functional patterns with Arrow-kt context parameters for dependency injection, contextual Raise for error handling, no loops, mutable variables, and functions under 10 lines.
 
 ### Inadequate Validation Coverage
 
@@ -55,9 +62,9 @@ Many tools skip validation or provide incomplete OpenAPI specification complianc
 
 ## Differentiators
 
-### Pure Functional Programming Approach
+### Arrow-kt Context Parameter Architecture
 
-Unlike imperative code generators like OpenAPI Generator, we enforce strict functional programming principles with immutable data structures, no loops or mutable variables, and functions under 10 lines. This results in more reliable, testable, and maintainable generated code.
+Unlike imperative code generators like OpenAPI Generator, we leverage Arrow-kt 2.2.0-beta.3 context parameters for pure functional dependency injection and contextual Raise for typed error handling. This eliminates mutable variables, loops, and enables composable, testable code with functions under 10 lines.
 
 ### Native Kotlin Multiplatform Architecture
 
@@ -71,17 +78,17 @@ Unlike tools that test against synthetic examples, we validate against the entir
 
 ### Core Features
 
-- **OpenAPI Parser**: Complete JSON/YAML parsing with typed ADT using KotlinX Serialization for specification validation
-- **Type-Safe Code Generation**: Generate immutable Kotlin client code with full type safety and coroutine support
-- **Multiplatform Support**: Single codebase targeting JVM, JavaScript, macOS, Linux with consistent APIs
-- **Gradle Plugin Integration**: Seamless build system integration with declarative openApiConfig DSL
+- **OpenAPI Parser**: Complete JSON/YAML parsing with typed ADT using Arrow-kt context parameters for functional validation
+- **Context Parameter Code Generation**: Generate immutable Kotlin client code with contextual dependencies and typed error handling
+- **Multiplatform Support**: Single codebase targeting JVM, JavaScript, macOS, Linux with consistent Arrow-kt integration
+- **Gradle Plugin Integration**: Seamless build system integration with Arrow-kt dependency injection and openApiConfig DSL
 
 ### Developer Experience Features
 
-- **Functional Programming Enforcement**: Pure functions, immutable data structures, no loops or mutable variables
-- **Comprehensive Validation**: Real-world testing against APIs-guru directory specifications
-- **Maven Central Publishing**: Easy dependency management with semantic versioning
-- **Structured Error Handling**: Typed error responses with detailed validation messages
+- **Context Parameter Enforcement**: Pure functions with contextual dependencies, Arrow-kt Raise patterns, no loops or mutable variables
+- **Comprehensive Validation**: Real-world testing against APIs-guru directory with contextual error accumulation
+- **Maven Central Publishing**: Easy Arrow-kt integration with semantic versioning
+- **Contextual Raise Error Handling**: Typed error accumulation and handling with Arrow-kt patterns
 
 ### Advanced Features
 

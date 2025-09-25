@@ -1,5 +1,5 @@
 # Product Mission (Lite)
 
-OpenAPI-kt is a comprehensive Kotlin toolset that helps developers generate type-safe, functional client code from OpenAPI specifications by providing multiplatform parsing, validation, and code generation capabilities with pure functional programming principles.
+OpenAPI-kt is a comprehensive Kotlin toolset that helps developers generate type-safe, functional client code from OpenAPI specifications by providing multiplatform parsing, validation, and code generation capabilities with Arrow-kt 2.2.0-beta.3 context parameters and pure functional programming principles.
 
-OpenAPI-kt serves Android developers, multiplatform teams, and enterprise developers who need reliable API code generation. Unlike traditional OpenAPI tools, OpenAPI-kt enforces pure functional programming patterns with immutable data structures and provides native Kotlin multiplatform support across JVM, JavaScript, and Native platforms.
+OpenAPI-kt serves Android developers, multiplatform teams, enterprise developers, and Arrow-kt functional programming teams who need reliable API code generation with contextual dependency injection. Unlike traditional OpenAPI tools, OpenAPI-kt leverages Arrow-kt context parameters for typed error handling with contextual Raise patterns, eliminating mutable variables and providing native Kotlin multiplatform support across JVM, JavaScript, and Native platforms.
