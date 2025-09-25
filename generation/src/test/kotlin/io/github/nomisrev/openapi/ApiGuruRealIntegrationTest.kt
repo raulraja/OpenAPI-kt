@@ -3,12 +3,8 @@ package io.github.nomisrev.openapi
 import arrow.core.raise.either
 import io.github.nomisrev.openapi.apiguru.ApiGuruRepositoryImpl
 import io.github.nomisrev.openapi.apiguru.SpecificationMetadata
-import io.github.nomisrev.openapi.OpenAPI
 import io.github.nomisrev.openapi.generation.GenerationConfig
 import io.github.nomisrev.openapi.generation.generate
-import okio.FileSystem
-import okio.Path.Companion.toPath
-import java.io.File
 import io.ktor.client.*
 import io.ktor.client.engine.cio.*
 import io.ktor.client.plugins.*
@@ -16,15 +12,17 @@ import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.serialization.kotlinx.json.*
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
-import kotlin.test.Test
-import kotlin.test.assertTrue
-import kotlin.test.fail
-import kotlin.test.assertNotNull
-import kotlin.test.assertEquals
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
+import okio.FileSystem
 import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.TestFactory
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+import kotlin.test.fail
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Real integration tests that actually fetch from APIs-guru repository.
@@ -64,7 +62,7 @@ class ApiGuruRealIntegrationTest {
     val result = either { repository.fetchRepositoryTree() }
 
     result.fold(
-      { error -> kotlin.test.fail("Failed to fetch repository tree: $error") },
+      { error -> fail("Failed to fetch repository tree: $error") },
       { paths ->
         assertTrue(paths.isNotEmpty(), "Should discover actual specifications from APIs-guru")
         assertTrue(paths.size >= 100, "Should find at least 100 specifications (currently ${paths.size})")
@@ -90,7 +88,7 @@ class ApiGuruRealIntegrationTest {
     val result = either { repository.discoverSpecifications() }
 
     result.fold(
-      { error -> kotlin.test.fail("Failed to discover specifications: $error") },
+      { error -> fail("Failed to discover specifications: $error") },
       { specs ->
         assertTrue(specs.isNotEmpty(), "Should discover specification metadata")
         assertTrue(specs.size >= 100, "Should find at least 100 specifications")
@@ -125,7 +123,7 @@ class ApiGuruRealIntegrationTest {
     if (specs.isEmpty()) {
       return listOf(
         DynamicTest.dynamicTest("Discovery Failed") {
-          kotlin.test.fail("Failed to discover any specifications")
+          fail("Failed to discover any specifications")
         }
       )
     }
@@ -417,9 +415,7 @@ class ApiGuruRealIntegrationTest {
         return false
       }
     } else {
-      println("⚠️ No gradlew found, falling back to syntax validation")
-      // Fallback to syntax validation if gradlew not available
-      return validateKotlinSyntax(projectDir)
+      return false
     }
   }
 
@@ -453,64 +449,13 @@ class ApiGuruRealIntegrationTest {
     return null
   }
 
-  private fun validateKotlinSyntax(projectDir: File): Boolean {
-    val generatedDir = File(projectDir, "generated")
-    if (!generatedDir.exists()) {
-      throw RuntimeException("Generated directory does not exist")
-    }
-
-    val kotlinFiles = generatedDir.walkTopDown()
-      .filter { it.isFile && it.name.endsWith(".kt") }
-      .toList()
-
-    if (kotlinFiles.isEmpty()) {
-      throw RuntimeException("No Kotlin files found in generated directory")
-    }
-
-    // Basic syntax validation - check for common issues
-    kotlinFiles.forEach { file ->
-      val content = file.readText()
-
-      // Check for basic Kotlin syntax patterns
-      if (!content.contains("package ")) {
-        throw RuntimeException("File ${file.name} missing package declaration")
-      }
-
-      // Check for unresolved imports or syntax errors by looking for common patterns
-      val problematicPatterns = listOf(
-        "unresolved reference",
-        "syntax error",
-        "cannot be resolved"
-      )
-
-      problematicPatterns.forEach { pattern ->
-        if (content.lowercase().contains(pattern)) {
-          throw RuntimeException("File ${file.name} contains potential syntax issue: $pattern")
-        }
-      }
-
-      // Validate basic Kotlin structure
-      val hasClassOrInterface = content.contains("class ") ||
-                               content.contains("interface ") ||
-                               content.contains("object ") ||
-                               content.contains("data class ") ||
-                               content.contains("sealed class ")
-
-      if (!hasClassOrInterface && !content.contains("fun ") && !content.contains("val ") && !content.contains("var ")) {
-        throw RuntimeException("File ${file.name} appears to be empty or invalid Kotlin code")
-      }
-    }
-
-    return true
-  }
-
   @Test
   fun real_specification_fetching_and_processing() = runTest(timeout = 3.minutes) {
     // First get the list of specifications
     val discoveryResult = either { repository.discoverSpecifications() }
 
     discoveryResult.fold(
-      { error -> kotlin.test.fail("Failed to discover specifications: $error") },
+      { error -> fail("Failed to discover specifications: $error") },
       { specs ->
         // Take first 5 specs for testing (to keep test time reasonable)
         val testSpecs = specs.take(5)
@@ -580,7 +525,7 @@ class ApiGuruRealIntegrationTest {
     val discoveryResult = either { repository.discoverSpecifications() }
 
     discoveryResult.fold(
-      { error -> kotlin.test.fail("Failed to discover specifications: $error") },
+      { error -> fail("Failed to discover specifications: $error") },
       { specs ->
         val testSpecs = specs.take(3)
 
@@ -627,7 +572,7 @@ class ApiGuruRealIntegrationTest {
                   "Should return NetworkError for invalid path")
         println("✅ Invalid path correctly handled with NetworkError")
       },
-      { _ -> kotlin.test.fail("Should have failed with invalid path") }
+      { _ -> fail("Should have failed with invalid path") }
     )
 
     // Test metadata extraction with invalid content
