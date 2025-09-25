@@ -30,6 +30,17 @@ data class RepositorySpec(
 )
 
 @Serializable
+data class ApiGuruVersionInfo(
+  val added: String,
+  val updated: String? = null,
+  val swaggerUrl: String? = null,
+  val swaggerYamlUrl: String? = null,
+  val openapiVer: String? = null,
+  val link: String? = null,
+  val info: ApiGuruApiInfo? = null
+)
+
+@Serializable
 data class ApiGuruApiInfo(
   val version: String,
   val title: String? = null,
@@ -38,7 +49,9 @@ data class ApiGuruApiInfo(
 
 @Serializable
 data class ApiGuruEntry(
-  val versions: Map<String, ApiGuruApiInfo>
+  val added: String,
+  val preferred: String,
+  val versions: Map<String, ApiGuruVersionInfo>
 )
 
 interface ApiGuruRepository {
@@ -70,21 +83,42 @@ class ApiGuruRepositoryImpl(
   context(Raise<ApiGuruError>)
   override suspend fun fetchRepositoryTree(): List<String> {
     return try {
-      val response: HttpResponse = httpClient.get("$baseUrl/list.json")
+      val response: HttpResponse = httpClient.get("$baseUrl/list.json") {
+        headers {
+          append("Accept", "application/json")
+          append("User-Agent", "OpenAPI-kt/1.0")
+        }
+      }
 
       if (response.status != HttpStatusCode.OK) {
+        println("HTTP Error: ${response.status} - ${response.bodyAsText()}")
         raise(ApiGuruError.NetworkError)
       }
 
       val jsonText = response.bodyAsText()
       val apiList = json.decodeFromString<Map<String, ApiGuruEntry>>(jsonText)
 
-      apiList.flatMap { (apiName, entry) ->
-        entry.versions.map { (version, _) ->
-          "/specs/$apiName/$version/openapi.yaml"
+      val paths = apiList.flatMap { (apiName, entry) ->
+        entry.versions.mapNotNull { (version, versionInfo) ->
+          // Prefer YAML over JSON, fallback to JSON if YAML not available
+          when {
+            versionInfo.swaggerYamlUrl != null -> versionInfo.swaggerYamlUrl
+            versionInfo.swaggerUrl != null -> versionInfo.swaggerUrl
+            versionInfo.link != null -> versionInfo.link
+            else -> null
+          }
         }
       }
+
+      if (paths.isEmpty()) {
+        println("No specifications found in API list")
+        raise(ApiGuruError.ParseError)
+      }
+
+      paths
     } catch (e: Exception) {
+      println("Error fetching repository tree: ${e.message}")
+      e.printStackTrace()
       raise(ApiGuruError.NetworkError)
     }
   }
@@ -116,7 +150,8 @@ class ApiGuruRepositoryImpl(
     specCache[path]?.let { return it }
 
     return try {
-      val url = if (path.startsWith("/")) "$baseUrl$path" else "$baseUrl/$path"
+      // Path is now a full URL from the APIs-guru response
+      val url = if (path.startsWith("http")) path else "$baseUrl$path"
       val response: HttpResponse = httpClient.get(url)
 
       if (response.status != HttpStatusCode.OK) {
@@ -188,7 +223,6 @@ class ApiGuruRepositoryImpl(
         }
       } else {
         // For JSON content
-        val pathMatches = "\"/.+?\":".toRegex().findAll(content)
         val methodMatches = "\"(get|post|put|delete|patch|head|options)\":".toRegex().findAll(content)
         methodMatches.count()
       }
